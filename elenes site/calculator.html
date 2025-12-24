@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>პროექტის ღირებულების გამოთვლა | ჭანტურია ელენე</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Georgian:wght@400;500;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+    select{
+        color:rgb(139, 75, 199)
+        
+    }
+</style>
+</head>
+<body>
+  <header id="header">
+    <div class="container">
+      <div class="logo">
+        <svg width="45" height="45" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="20" cy="20" r="18" stroke="#9f5eff" stroke-width="3"/>
+          <text x="9" y="28" font-size="20" fill="#9f5eff">CE</text>
+        </svg>
+        <span>ჭანტურია ელენე</span>
+      </div>
+      <nav>
+        <ul>
+          <li><a href="index.html">მთავარი</a></li>
+          <li><a href="products.html">პროდუქტები</a></li>
+          <li><a href="portfolio.html">პორტფოლიო</a></li>
+          <li><a href="blog.html">ბლოგი</a></li>
+          <li><a href="contact.html">კონტაქტი</a></li>
+          <li><a href="about.html">ჩვენ შესახებ</a></li>
+          <li><a href="calculator.html" class="active">გამოთვლა</a></li>
+          <li><a href="game.html">თამაში</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <section class="calculator-page">
+    <div class="container">
+      <h1>გამოთვალეთ თქვენი პროექტის ღირებულება</h1>
+      <p>აირჩიეთ სერვისის ტიპი და მიიღეთ სავარაუდო ფასი (ლარში)</p>
+
+      <div class="calculator">
+        <label for="projectType">აირჩიეთ სერვისის ტიპი:</label>
+        <select id="projectType">
+          <option value="150">ლოგო (მარტივი) </option>
+          <option value="350">ლოგო (პრემიუმი) </option>
+          <option value="250">ლოგო + ფერები </option>
+          <option value="450">სრული ბრენდინგის პაკეტი</option>
+          <option value="850">სრული ბრენდბუქი </option>
+          <option value="120">ბიზნეს ბარათები </option>
+          <option value="200">ფლაერები / პოსტერები </option>
+          <option value="300">შეფუთვის დიზაინი </option>
+          <option value="250">ილუსტრაცია  </option>
+          <option value="180">სოც. მედიის პოსტი </option>
+          <option value="350">სოც. მედიის ნაკრები </option>
+          <option value="700">ერთგვერდიანი ვებგვერდი </option>
+          <option value="1400">მრავალგვერდიანი ვებგვერდი  </option>
+          <option value="2200">ლოგო + ბრენდი + ვებგვერდი  </option>
+          <option value="500">ვებ ბანერები  </option>
+          <option value="400">ანიმაციური ლოგო </option>
+        </select>
+
+        <label for="pages">რაოდენობა:</label>
+        <input type="number" id="pages" min="1" max="20" value="1" placeholder="1">
+
+        <button id="calcBtn" class="btn primary">გამოთვლა</button>
+
+        <div id="result">ღირებულება: — ₾</div>
+      </div>
+    </div>
+  </section>
+
+ <footer>
+  <div class="container">
+    <div class="logo">
+      <svg width="35" height="35" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="20" cy="20" r="18" stroke="#c084fc" stroke-width="3"/>
+        <text x="9" y="28" font-size="20" fill="#c084fc">CE</text>
+      </svg>
+      <span>ჭანტურია ელენე</span>
+    </div>
+
+    <div class="footer-links">
+      <a href="index.html">მთავარი</a>
+      <a href="products.html">პროდუქტები</a>
+      <a href="portfolio.html">პორტფოლიო</a>
+      <a href="blog.html">ბლოგი</a>
+      <a href="contact.html">კონტაქტი</a>
+      <a href="about.html">ჩვენ შესახებ</a>
+      <a href="calculator.html">გამოთვლა</a>
+      <a href="game.html">თამაში</a>
+     
+    </div>
+
+    <div class="footer-contact">
+      <div class="contact-info">
+        <strong>დაგვიკავშირდით:</strong><br>
+        <a href="tel:+995568763898"><i class="fas fa-phone"></i> +995 568 763 898</a><br>
+        <a href="mailto:chanturiae0@gmail.com"><i class="fas fa-envelope"></i> chanturiae0@gmail.com</a>
+      </div>
+
+      <div class="social-icons">
+        <strong>გამოგვყევით:</strong>
+        <div class="social-row">
+          <a href="https://www.facebook.com/elene.elene.69975" target="_blank" rel="noopener noreferrer">
+            <i class="fab fa-facebook-f"></i>
+          </a>
+          <a href="https://www.instagram.com/__.eleniko._/" target="_blank" rel="noopener noreferrer">
+            <i class="fab fa-instagram"></i>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <p class="copyright">© 2025 ჭანტურია ელენე. ყველა უფლება დაცულია.</p>
+  </div>
+</footer>
+
+<script>
+const projectType = document.getElementById('projectType');
+const quantityInput = document.getElementById('pages');
+const calcBtn = document.getElementById('calcBtn');
+const result = document.getElementById('result');
+
+function calculateTotal() {
+  const typeValue = projectType.value;
+  let total = 0;
+  const quantity = parseInt(quantityInput.value) || 1;
+
+  switch(typeValue) {
+    case "150": total = 150 * quantity; break;
+    case "350": total = 350 * quantity; break;
+    case "250": total = 250 * quantity; break;
+    case "450": total = 450 * quantity; break;
+    case "850": total = 850 * quantity; break;
+    case "120": total = 120 * quantity; break;
+    case "200": total = 200 * quantity; break;
+    case "300": total = 300 * quantity; break;
+    case "250": total = 250 * quantity; break;
+    case "180": total = 180 * quantity; break;
+    case "350": total = 350 * quantity; break;
+    case "700": // ერთგვერდიანი ვებ
+      total = 700 + 150 * (quantity - 1); 
+      break;
+    case "1400": // მრავალგვერდიანი ვებ
+      total = 1400 + 200 * (quantity - 1);
+      break;
+    case "2200": // ლოგო + ბრენდი + ვებ
+      total = 2200 + 200 * (quantity - 1);
+      break;
+    case "500": total = 500 * quantity; break;
+    case "400": total = 400 * quantity; break;
+    default: total = 0;
+  }
+
+  result.textContent = `ღირებულება: ${total} ₾`;
+}
+
+// გამოთვლა ღილაკზე დაჭერისას
+calcBtn.addEventListener('click', calculateTotal);
+</script>
+
+<script>
+let prevScrollpos = window.pageYOffset;
+const header = document.getElementById("header");
+
+window.onscroll = function() {
+  let currentScrollPos = window.pageYOffset;
+  let topHide; 
+
+  // თუ მობილური სიგანე (<= 768px)
+  if (window.innerWidth <= 768) {
+    topHide = "-400px"; // მობილურზე უფრო მაღლა ქრება
+  } else {
+    topHide = "-150px"; // კომპიუტერზე ნაკლებად
+  }
+
+  if (prevScrollpos > currentScrollPos) {
+    header.style.top = "0";
+  } else {
+    header.style.top = topHide;
+  }
+  prevScrollpos = currentScrollPos;
+}
+
+</script>
+
+</body>
+</html>

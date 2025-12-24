@@ -1,0 +1,570 @@
+/* ====== ძირითადი სტილები ====== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Noto Sans Georgian", "Poppins", sans-serif;
+  background: #0f0a1f;
+  color: #e6d9ff;
+  line-height: 1.7;
+  min-height: 100vh;
+  overflow-x: hidden;
+  position: relative;
+}
+
+/* ====== Particle Background ====== */
+body::before {
+  content: '';
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: radial-gradient(circle at 50% 50%, rgba(159,94,255,0.08) 0%, transparent 70%);
+  pointer-events: none;
+  z-index: -1;
+  opacity: 0.6;
+}
+
+/* ====== Container ====== */
+.container {
+  max-width: 1300px;
+  margin: 0 auto;
+  padding: 0 25px;
+}
+
+/* ====== Header (Glassmorphism & Dramatic) ====== */
+/* Sticky და smooth hide */
+#header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 100;
+  transition: top 0.3s;
+}
+
+header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(15, 10, 31, 0.75);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid rgba(159, 94, 255, 0.15);
+  animation: fadeInDown 1s ease-out;
+}
+
+header .container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 22px 0;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-size: 1.9rem;
+  font-weight: 700;
+  color: #9f5eff;
+}
+
+.logo svg {
+  width: 50px;
+  height: 50px;
+  animation: pulse 3s infinite;
+}
+
+nav ul {
+  display: flex;
+  list-style: none;
+  gap: 30px;
+}
+
+@media (max-width: 768px) {
+  nav ul {
+    flex-direction: column;
+    gap: 15px;
+    align-items: center;
+  }
+}
+
+nav a {
+  text-decoration: none;
+  color: #e6d9ff;
+  font-weight: 500;
+  padding: 10px 18px;
+  border-radius: 12px;
+  transition: all 0.4s ease;
+}
+
+nav a:hover,
+nav a.active {
+  background: rgba(159, 94, 255, 0.25);
+  color: #c084fc;
+  transform: scale(1.08) translateY(-2px);
+  box-shadow: 0 8px 25px rgba(159, 94, 255, 0.4);
+}
+
+/* ====== Hero (Dramatic) ====== */
+.hero {
+  background: linear-gradient(135deg, #4c1d95, #7c3aed);
+  text-align: center;
+  padding: 160px 0 140px;
+  position: relative;
+  overflow: hidden;
+  animation: fadeIn 1.5s ease-out;
+}
+
+.hero h1 {
+  font-size: 4rem;
+  margin-bottom: 1.2rem;
+  animation: slideUp 1s ease-out 0.3s both;
+}
+
+.hero p {
+  font-size: 1.5rem;
+  max-width: 900px;
+  margin: 0 auto 2.5rem;
+  animation: slideUp 1s ease-out 0.6s both;
+}
+@media (max-width: 768px) {
+  .hero {
+    padding: 100px 15px 80px;
+  }
+  .hero h1 {
+    font-size: 2.2rem;
+  }
+  .hero p {
+    font-size: 1.1rem;
+  }
+}
+
+
+/* ====== Particle Glow (for hero & cards) ====== */
+.particle-glow {
+  position: relative;
+}
+
+.particle-glow::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: radial-gradient(circle at 20% 20%, rgba(159,94,255,0.3) 0%, transparent 50%),
+              radial-gradient(circle at 80% 30%, rgba(199,132,252,0.3) 0%, transparent 50%);
+  opacity: 0;
+  transition: opacity 0.6s ease;
+  pointer-events: none;
+}
+
+.particle-glow:hover::before {
+  opacity: 1;
+  animation: particlePulse 4s infinite;
+}
+
+@keyframes particlePulse {
+  0%, 100% { opacity: 0.7; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.1); }
+}
+
+/* ====== Info Cards (Dramatic) ====== */
+.info-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+  gap: 35px;
+  margin: 100px 0;
+}
+
+.info-card {
+  background: rgba(159, 94, 255, 0.08);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(159, 94, 255, 0.2);
+  border-radius: 20px;
+  padding: 50px 35px;
+  text-align: center;
+  transition: all 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+  perspective: 1000px;
+  position: relative;
+}
+
+.info-card:hover {
+  transform: translateY(-20px) rotateX(6deg) rotateY(6deg);
+  box-shadow: 0 30px 60px rgba(159, 94, 255, 0.6);
+}
+
+/* ====== Product & Portfolio (Dramatic) ====== */
+.product-grid, .portfolio-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+  gap: 40px;
+}
+
+.product-card, .portfolio-item {
+  background: rgba(159, 94, 255, 0.06);
+  border: 1px solid rgba(159, 94, 255, 0.15);
+  border-radius: 20px;
+  overflow: hidden;
+  transition: all 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+  perspective: 1000px;
+  position: relative;
+}
+
+.product-card:hover, .portfolio-item:hover {
+  transform: translateY(-25px) rotateX(8deg) rotateY(8deg);
+  box-shadow: 0 40px 80px rgba(159, 94, 255, 0.7);
+}
+
+.project-img img {
+  width: auto;
+  height: auto;
+  object-fit: cover;
+  transition: transform 0.8s ease;
+}
+
+.product-card:hover .project-img img,
+.portfolio-item:hover .project-img img {
+  transform: scale(1.2);
+}
+
+/* ====== Buttons (Dramatic) ====== */
+.btn {
+  display: inline-block;
+  padding: 16px 40px;
+  border-radius: 50px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: all 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.btn.primary {
+  background: #9f5eff;
+  color: white;
+  box-shadow: 0 8px 25px rgba(159, 94, 255, 0.5);
+}
+
+.btn:hover {
+  background: #c084fc;
+  transform: translateY(-6px) scale(1.1);
+  box-shadow: 0 20px 50px rgba(159, 94, 255, 0.9);
+}
+
+/* ====== Footer ====== */
+footer {
+  background: linear-gradient(to bottom, #1a0d2e, #0f0a1f);
+  padding: 100px 0 50px;
+  color: #b2a3ff;
+  text-align: center;
+}
+
+footer .logo {
+  color: #c084fc;
+}
+
+footer a {
+  color: #b2a3ff;
+  margin: 0 20px;
+  text-decoration: none;
+  transition: all 0.4s;
+}
+
+footer a:hover {
+  color: #c084fc;
+  transform: translateY(-3px);
+}
+
+/* ====== Footer Contact & Social Icons (Closer Together) ====== */
+.footer-contact {
+  margin: 30px 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 40px; /* Reduced gap between contact info and social icons */
+  font-size: 1.1rem;
+  color: #b2a3ff;
+}
+
+.contact-info, .social-icons {
+  flex: 1;
+  min-width: 100px;
+  text-align: center; /* Center on mobile */
+}
+
+.contact-info a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  color: #c084fc;
+  text-decoration: none;
+  margin: 10px 0;
+  transition: color 0.3s;
+}
+
+.contact-info a:hover {
+  color: #ffffff;
+}
+
+.contact-info i {
+  font-size: 1.4rem;
+}
+
+.social-icons .social-row {
+  display: flex;
+  justify-content: center;
+  gap: 10x; /* Icons side by side, closer */
+  margin-top: 10px;
+}
+
+.social-icons a {
+  color: #c084fc;
+  font-size: 2.2rem; /* Slightly larger icons */
+  transition: all 0.3s;
+}
+
+.social-icons a:hover {
+  color: #ffffff;
+  transform: scale(1.2);
+}
+
+.footer-links {
+  margin: 15px 0;
+  text-align: center;
+}
+
+.footer-links a {
+  margin: 0 15px;
+  color: #b2a3ff;
+  transition: color 0.3s;
+}
+
+.footer-links a:hover {
+  color: #c084fc;
+}
+
+.copyright {
+  font-size: 0.95rem;
+  opacity: 0.8;
+  margin-top: 10px;
+  text-align: center;
+}
+
+/* Responsive: Stack on mobile */
+@media (max-width: 768px) {
+  .footer-contact {
+    flex-direction: column;
+    gap: 40px; /* Even smaller gap on mobile */
+    align-items: center;
+  }
+  .social-row {
+    justify-content: center;
+  }
+}
+
+/* ====== Contact & Calculator – CLEAN & MINIMAL (no glass, no tilt) ====== */
+.contact, .calculator-page {
+  padding: 120px 0;
+}
+
+.contact h1, .calculator-page h1 {
+  text-align: center;
+  font-size: 3rem;
+  margin-bottom: 1rem;
+}
+
+@media (max-width: 768px) {
+  .contact-info, .social-icons {
+    text-align: center;
+    flex: 1 1 100%;
+  }
+}
+
+.contact p, .calculator-page p {
+  text-align: center;
+  font-size: 1.3rem;
+  margin-bottom: 3rem;
+  opacity: 0.9;
+}
+
+/* Form – Clean style */
+form {
+  max-width: 600px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+}
+
+label {
+  font-size: 1.1rem;
+  font-weight: 500;
+  color: #c084fc;
+  margin-bottom: 8px;
+  display: block;
+}
+
+input, textarea, select {
+  width: 100%;
+  padding: 16px 20px;
+  border: 1px solid rgba(199, 132, 252, 0.3);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.05);
+  color: #e6d9ff;
+  font-size: 1.1rem;
+  transition: all 0.3s ease;
+}
+
+input:focus, textarea:focus, select:focus {
+  outline: none;
+  border-color: #c084fc;
+  box-shadow: 0 0 0 3px rgba(199, 132, 252, 0.3);
+  background: rgba(255, 255, 255, 0.1);
+}
+
+textarea {
+  resize: vertical;
+  min-height: 160px;
+}
+
+button[type="submit"], .btn.primary {
+  padding: 16px 40px;
+  background: #9f5eff;
+  color: white;
+  border: none;
+  border-radius: 50px;
+  font-size: 1.2rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.4s ease;
+  align-self: center;
+}
+
+button[type="submit"]:hover, .btn.primary:hover {
+  background: #c084fc;
+  transform: translateY(-3px);
+  box-shadow: 0 10px 25px rgba(159, 94, 255, 0.5);
+}
+
+/* Calculator Specific – Clean */
+.calculator {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(199, 132, 252, 0.3);
+  border-radius: 16px;
+  padding: 50px;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+@media (max-width: 768px) {
+  .calculator {
+    padding: 25px;
+    width: 100%;
+    box-sizing: border-box;
+  }
+}
+
+.calculator label {
+  font-size: 1.2rem;
+}
+
+.calculator select, .calculator input[type="number"] {
+  margin-bottom: 25px;
+}
+
+
+#result {
+  font-size: 2.2rem;
+  font-weight: 700;
+  color: #c084fc;
+  text-align: center;
+  margin-top: 30px;
+}
+
+/* ====== Animations ====== */
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+@keyframes fadeInDown { from { opacity: 0; transform: translateY(-40px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes slideUp { from { opacity: 0; transform: translateY(80px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.1); } }
+
+/* Responsive */
+@media (max-width: 768px) {
+  .hero h1 { font-size: 2.8rem; }
+  nav ul { flex-wrap: wrap; justify-content: center; gap: 20px; }
+}
+/* ====== Hero/Section padding to prevent header overlap ====== */
+
+/* ====== Header-safe padding for all pages ====== */
+
+/* კომპიუტერი */
+body > header + *, 
+body > main, 
+body > section {
+  padding-top: 150px; /* ჰედერის სიმაღლე კომპიუტერზე */
+}
+
+/* მობილური */
+@media (max-width: 768px) {
+  body > header + *, 
+  body > main, 
+  body > section {
+    padding-top: 400px; /* ჰედერის სიმაღლე მობილურზე */
+  }
+}
+/* ====== Header-safe padding for all pages (universal) ====== */
+
+/* კომპიუტერი */
+header + * {
+  padding-top: 150px; /* ჰედერის სიმაღლე კომპიუტერზე */
+}
+
+/* მობილური */
+@media (max-width: 768px) {
+  header + * {
+    padding-top: 400px; /* ჰედერის სიმაღლე მობილურზე */
+  }
+}
+
+/* CLICKABLE IMAGE */
+.same-img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  cursor: pointer;
+  border-radius: 10px;
+}
+
+/* LIGHTBOX */
+#lightbox {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.85);
+  display: none;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+}
+
+#lightbox-img {
+  max-width: 90%;
+  max-height: 90%;
+  border-radius: 12px;
+  animation: zoomIn 0.3s ease;
+}
+
+/* CLOSE BUTTON */
+.close-btn {
+  position: absolute;
+  top: 20px;
+  right: 25px;
+  font-size: 40px;
+  color: #fff;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+/* ANIMATION */
+@keyframes zoomIn {
+  from { transform: scale(0.8); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}

@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Design Dash – ლოგოს დაჭერა | ჭანტურია ელენე</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Georgian:wght@400;500;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      background: #0f0a1f;
+      color: #e6d9ff;
+      overflow-y: auto;
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      min-height: 100vh;
+    }
+    header {
+      background: rgba(15, 10, 31, 0.75);
+      backdrop-filter: blur(12px);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+#game-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  height: auto; /* ავტომატური, როგორც ტექსტს ესაჭიროება */
+  width: 90%;
+  max-width: 990px;
+  margin: 5vh auto;
+  background: rgba(15,10,31,0.7);
+  backdrop-filter: blur(12px);
+  border-radius: 20px;
+  padding: 2% 5%;
+  box-sizing: border-box;
+  box-shadow: 0 10px 40px rgba(159, 94, 255, 0.5);
+  position: relative;
+}
+
+.game-title {
+  font-size: clamp(1.5rem, 4vw, 2.5rem);
+  margin-bottom: 2vh;
+  text-align: center;
+}
+
+.game-rules {
+  font-size: clamp(0.9rem, 2.5vw, 1.2rem);
+  line-height: 1.5;
+  text-align: left;
+  padding-left: 1rem;
+}
+
+@media (max-width: 768px) {
+  #game-wrapper {
+    width: 95%;
+    max-width: 400px;
+    padding: 15px;
+  }
+  .game-title {
+    font-size: clamp(1.2rem, 5vw, 2rem);
+    margin-bottom: 1.5vh;
+  }
+
+  .game-rules {
+    font-size: clamp(0.8rem, 3vw, 1rem);
+    padding-left: 0.5rem;
+  }
+}
+
+
+
+
+/* Game container */
+#game-container {
+  position: relative;
+  width: 100%;
+  height: 40vh;
+  border-radius: 20px;
+  overflow: hidden;
+  border: 1px solid rgba(159,94,255,0.2);
+  background: rgba(15,10,31,0.6);
+}
+
+/* მობილური */
+@media (max-width: 768px) {
+  #game-wrapper {
+    padding: 20px;
+    margin: 20px auto;
+  }
+  .game-title {
+    font-size: 1.6rem;
+  }
+  .game-rules {
+    font-size: 0.95rem;
+    padding-left: 1rem;
+  }
+  #game-container {
+    height: 50vh;
+  }
+}
+
+
+    #game-container {
+      position: relative;
+      width: 99%;
+      max-width: 990px;
+      height: 80vh;
+      margin: 50px auto;
+      background: rgba(15, 10, 31, 0.7);
+      backdrop-filter: blur(12px);
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 10px 40px rgba(159, 94, 255, 0.5);
+      border: 1px solid rgba(159, 94, 255, 0.2);
+    }
+    
+    .falling-item {
+      position: absolute;
+      font-size: 3.5rem;
+      cursor: pointer;
+      user-select: none;
+      transition: transform 0.2s;
+      text-shadow: 0 0 10px rgba(159, 94, 255, 0.8);
+    }
+    .logo-item {
+      font-size: 4.5rem;
+      color: #c084fc;
+      text-shadow: 0 0 20px #c084fc;
+      animation: glow 2s infinite alternate;
+    }
+    #ui {
+      position: absolute;
+      top: 20px;
+      left: 20px;
+      right: 20px;
+      display: flex;
+      justify-content: space-between;
+      font-size: 1.6rem;
+      font-weight: bold;
+      color: #e6d9ff;
+      z-index: 10;
+      background: rgba(15, 10, 31, 0.6);
+      backdrop-filter: blur(8px);
+      padding: 10px 20px;
+      border-radius: 12px;
+    }
+    #start-screen, #game-over-screen {
+      position: absolute;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(15, 10, 31, 0.85);
+      backdrop-filter: blur(10px);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      z-index: 20;
+      color: #e6d9ff;
+    }
+    #start-screen h1, #game-over-screen h1 {
+      font-size: 4rem;
+      margin-bottom: 1.5rem;
+      color: #c084fc;
+      text-shadow: 0 0 15px #c084fc;
+    }
+    button {
+      padding: 18px 50px;
+      font-size: 1.5rem;
+      border-radius: 50px;
+      background: #9f5eff;
+      color: white;
+      border: none;
+      cursor: pointer;
+      transition: all 0.4s;
+      box-shadow: 0 8px 25px rgba(159, 94, 255, 0.5);
+    }
+    button:hover {
+      background: #c084fc;
+      transform: scale(1.1);
+      box-shadow: 0 15px 40px rgba(199, 132, 252, 0.7);
+    }
+    @keyframes glow {
+      from { text-shadow: 0 0 10px #c084fc; }
+      to { text-shadow: 0 0 30px #c084fc, 0 0 50px #9f5eff; }
+    }
+    
+/* კლასი ჰედერისთვის სეიფი სივრცისთვის */
+.header-padding {
+  padding-top: 150px; /* კომპიუტერზე */
+}
+
+@media (max-width: 768px) {
+  .header-padding {
+    padding-top: 400px; /* მობილურზე */
+  }
+}
+
+
+  </style>
+</head>
+<body>
+  <header id="header">
+    <div class="container">
+      <div class="logo">
+        <svg width="45" height="45" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="20" cy="20" r="18" stroke="#c084fc" stroke-width="3"/>
+          <text x="9" y="28" font-size="20" fill="#c084fc">CE</text>
+        </svg>
+        <span>ჭანტურია ელენე</span>
+      </div>
+      <nav>
+        <ul>
+          <li><a href="index.html">მთავარი</a></li>
+          <li><a href="products.html">პროდუქტები</a></li>
+          <li><a href="portfolio.html">პორტფოლიო</a></li>
+          <li><a href="blog.html">ბლოგი</a></li>
+          <li><a href="contact.html">კონტაქტი</a></li>
+          <li><a href="about.html">ჩვენ შესახებ</a></li>
+          <li><a href="calculator.html">გამოთვლა</a></li>
+          <li><a href="game.html" class="active">თამაში</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+<main>
+    <div id="game-wrapper">
+    <div id="game-info" class="header-padding"  >
+    <h1 class="game-title">Design Dash: სისწრაფე & დიზაინი</h1>
+    <ul class="game-rules">
+  <li>ეკრანიდან ცვივა სხვადასხვა დიზაინის ელემენტები — 🎨 ფუნჯი, 🖌️ პალიტრა, 🌈 ცისარტყელა, 📱 ტელეფონი და სხვა.</li>
+  <li>თითოეული ელემენტის დაჭერით იღებ <strong>+10 ქულას</strong>.</li>
+  <li>პერიოდულად გამოჩნდება სპეციალური <strong>CE ლოგო</strong> — მისი დაჭერა გაძლევს <strong>+50 ქულას</strong>.</li>
+  <li>თუ ელემენტი ეკრანის ქვედა ნაწილამდე ჩამოვა და ვერ დაიჭერ, დაკარგავ <strong>1 სიცოცხლეს</strong>.</li>
+  <li>თამაშს იწყებ <strong>3 სიცოცხლით</strong>.</li>
+  <li>თამაში მთავრდება, როცა სიცოცხლეები ნულამდე მივა.</li>
+  <li>რაც უფრო მეტ ქულას აგროვებ, მით უფრო ჩქარდება ელემენტების ცვენა — იყავი სწრაფი და ყურადღებიანი.</li>
+  <li><strong>წარმატებები!</strong> 🚀 დააჭირე ღილაკს <strong>„დაწყება“</strong> და დაიწყე თამაში.</li>
+</ul>
+    </div>
+    </div>
+</main>
+  <div id="game-container">
+    <div id="ui">
+      <span>ქულა: <span id="score">0</span></span>
+      <span>ცხოვრებები: <span id="lives">3</span></span>
+    </div>
+
+    <div id="start-screen">
+      <h1>Design Dash</h1>
+      <p>დაიჭირე დიზაინის ელემენტები და CE ლოგო ბონუს ქულებისთვის!</p>
+      <button id="startBtn">დაწყება</button>
+    </div>
+
+    <div id="game-over-screen" style="display:none;">
+      <h1>თამაში დასრულდა!</h1>
+      <p>შენი ქულა: <span id="finalScore">0</span></p>
+      <button id="restartBtn">თავიდან დაწყება</button>
+    </div>
+  </div>
+
+  <footer>
+    <div class="container">
+      <div class="logo">
+        <svg width="35" height="35" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="20" cy="20" r="18" stroke="#c084fc" stroke-width="3"/>
+          <text x="9" y="28" font-size="20" fill="#c084fc">CE</text>
+        </svg>
+        <span>ჭანტურია ელენე</span>
+      </div>
+
+      <div class="footer-links">
+        <a href="index.html">მთავარი</a>
+        <a href="products.html">პროდუქტები</a>
+        <a href="portfolio.html">პორტფოლიო</a>
+        <a href="blog.html">ბლოგი</a>
+        <a href="contact.html">კონტაქტი</a>
+        <a href="about.html">ჩვენ შესახებ</a>
+        <a href="calculator.html">გამოთვლა</a>
+        <a href="game.html">თამაში</a>
+      </div>
+
+      <div class="footer-contact">
+        <div class="contact-info">
+          <strong>დაგვიკავშირდით:</strong><br>
+          <a href="tel:+995568763898"><i class="fas fa-phone"></i> +995 568 763 898</a><br>
+          <a href="mailto:chanturiae0@gmail.com"><i class="fas fa-envelope"></i> chanturiae0@gmail.com</a>
+        </div>
+
+        <div class="social-icons">
+          <strong>გამოგვყევით:</strong>
+          <div class="social-row">
+            <a href="https://www.facebook.com/elene.elene.69975" target="_blank" rel="noopener noreferrer">
+              <i class="fab fa-facebook-f"></i>
+            </a>
+            <a href="https://www.instagram.com/__.eleniko._/" target="_blank" rel="noopener noreferrer">
+              <i class="fab fa-instagram"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <p class="copyright">© 2025 ჭანტურია ელენე. ყველა უფლება დაცულია.</p>
+    </div>
+  </footer>
+
+  <script>
+    const container = document.getElementById('game-container');
+    const scoreDisplay = document.getElementById('score');
+    const livesDisplay = document.getElementById('lives');
+    const startScreen = document.getElementById('start-screen');
+    const gameOverScreen = document.getElementById('game-over-screen');
+    const finalScore = document.getElementById('finalScore');
+    const startBtn = document.getElementById('startBtn');
+    const restartBtn = document.getElementById('restartBtn');
+
+    let score = 0;
+    let lives = 3;
+    let gameActive = false;
+    let items = ['🎨', '🖌️', '🌈', '📱', '🖥️', '✏️', '💻', '🔍'];
+
+    function createItem() {
+      if (!gameActive) return;
+
+      const item = document.createElement('div');
+      item.classList.add('falling-item');
+      item.textContent = items[Math.floor(Math.random() * items.length)];
+
+      if (Math.random() < 0.2) {
+        item.textContent = 'CE';
+        item.classList.add('logo-item');
+      }
+
+      item.style.left = Math.random() * (container.offsetWidth - 60) + 'px';
+      item.style.top = '-60px';
+
+      container.appendChild(item);
+
+      let y = -60;
+      const speed = 2 + (score / 100);
+
+      const fall = setInterval(() => {
+        y += speed;
+        item.style.top = y + 'px';
+
+        if (y > container.offsetHeight) {
+          clearInterval(fall);
+          item.remove();
+          lives--;
+          livesDisplay.textContent = lives;
+          if (lives <= 0) endGame();
+        }
+      }, 20);
+
+      item.addEventListener('click', () => {
+        clearInterval(fall);
+        item.remove();
+        score += item.textContent === 'CE' ? 50 : 10;
+        scoreDisplay.textContent = score;
+      });
+    }
+
+    function startGame() {
+      score = 0;
+      lives = 3;
+      gameActive = true;
+      scoreDisplay.textContent = score;
+      livesDisplay.textContent = lives;
+      startScreen.style.display = 'none';
+      gameOverScreen.style.display = 'none';
+
+      document.querySelectorAll('.falling-item').forEach(el => el.remove());
+
+      setInterval(createItem, 1200);
+    }
+
+    function endGame() {
+      gameActive = false;
+      finalScore.textContent = score;
+      gameOverScreen.style.display = 'flex';
+      document.querySelectorAll('.falling-item').forEach(el => el.remove());
+    }
+
+    startBtn.addEventListener('click', startGame);
+    restartBtn.addEventListener('click', startGame);
+  </script>
+  <script>
+let prevScrollpos = window.pageYOffset;
+const header = document.getElementById("header");
+
+window.onscroll = function() {
+  let currentScrollPos = window.pageYOffset;
+  let topHide; 
+
+  // თუ მობილური სიგანე (<= 768px)
+  if (window.innerWidth <= 768) {
+    topHide = "-400px"; // მობილურზე უფრო მაღლა ქრება
+  } else {
+    topHide = "-150px"; // კომპიუტერზე ნაკლებად
+  }
+
+  if (prevScrollpos > currentScrollPos) {
+    header.style.top = "0";
+  } else {
+    header.style.top = topHide;
+  }
+  prevScrollpos = currentScrollPos;
+}
+
+</script>
+</body>
+</html>
